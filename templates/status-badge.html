@@ -1,0 +1,8 @@
+<div class="tooltip-container">
+  <span :class="badgeClass">
+    <span :class="dotClass"></span>
+    {{ statusText }}
+  </span>
+  <span class="tooltip-text" v-if="catatan" v-html="catatan"></span>
+  <span class="tooltip-text" v-else>Tidak ada catatan</span>
+</div>

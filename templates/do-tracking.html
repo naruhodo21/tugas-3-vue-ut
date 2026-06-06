@@ -1,0 +1,99 @@
+<div class="card">
+  <div class="card-title">
+    <span class="icon">🚚</span>
+    Lacak Pengiriman Bahan Ajar (Tracking DO)
+  </div>
+
+  <!-- Pencarian Form -->
+  <div class="form-group mb-3">
+    <label for="searchDO">Cari Berdasarkan Nomor DO atau NIM Mahasiswa</label>
+    <div style="display: flex; gap: 8px;">
+      <input type="text" id="searchDO" class="form-control" 
+             placeholder="Ketik Nomor DO (misal: DO2025-001) atau NIM..." 
+             v-model="searchQuery"
+             @keydown.enter="search"
+             @keydown.esc="clearSearch">
+      <button class="btn btn-primary" @click="search">🔍 Cari</button>
+      <button class="btn btn-outline" @click="clearSearch">Reset</button>
+    </div>
+    <div class="form-hint">Tekan tombol [Enter] untuk mencari, atau [Esc] untuk mereset kata kunci pencarian.</div>
+  </div>
+
+  <!-- Search Results -->
+  <div v-if="hasSearched">
+    <!-- Hasil Ditemukan -->
+    <div v-if="searchResult.length > 0">
+      <div v-for="item in searchResult" :key="item.doNumber" class="card mt-2" style="border: 1px solid var(--gray-200); background: var(--gray-50);">
+        <div class="flex-between mb-2" style="border-bottom: 2px dashed var(--gray-300); padding-bottom: 12px;">
+          <div>
+            <h4 style="font-size: 1.1rem; color: var(--primary-800);">Nomor DO: {{ item.doNumber }}</h4>
+            <div style="font-size: 0.85rem; color: var(--gray-500); margin-top: 2px;">
+              Tanggal Kirim: {{ item.data.tanggalKirim }}
+            </div>
+          </div>
+          <div>
+            <span class="badge badge-purple" style="font-size: 0.85rem; padding: 6px 12px;">
+              {{ item.data.status }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Detail Informasi Pengiriman -->
+        <div class="form-grid mb-2" style="font-size: 0.9rem;">
+          <div>
+            <strong>NIM:</strong> {{ item.data.nim }}<br>
+            <strong>Nama:</strong> {{ item.data.nama }}
+          </div>
+          <div>
+            <strong>Ekspedisi:</strong> {{ item.data.ekspedisi }}<br>
+            <strong>Paket:</strong> {{ item.data.paket }} — Total: <strong>{{ item.data.total | rupiah }}</strong>
+          </div>
+        </div>
+
+        <!-- Progress Timeline -->
+        <div class="mt-2">
+          <span class="font-bold" style="font-size: 0.95rem; color: var(--gray-800);">📍 Histori Perjalanan Pengiriman</span>
+          
+          <div class="timeline mt-1">
+            <div class="timeline-item" v-for="(log, idx) in item.data.perjalanan" :key="idx" :class="{ active: idx === item.data.perjalanan.length - 1 }">
+              <div class="time">{{ log.waktu }}</div>
+              <div class="desc">{{ log.keterangan }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tambah Log Perjalanan Baru -->
+        <div class="mt-3" style="border-top: 1px solid var(--gray-200); padding-top: 16px;">
+          <span class="font-bold" style="font-size: 0.9rem; color: var(--gray-700); display: block; margin-bottom: 8px;">
+            ➕ Update Progress Pengiriman (Untuk Operator/Ekspedisi)
+          </span>
+          <div style="display: flex; gap: 8px; align-items: flex-end;">
+            <div style="flex: 1;">
+              <input type="text" class="form-control" placeholder="Ketik keterangan lokasi/status baru..." v-model="newLogs[item.doNumber]">
+            </div>
+            <button class="btn btn-success" @click="addLog(item.doNumber)">Simpan Status</button>
+          </div>
+          <div class="text-danger mt-1" v-if="logErrors[item.doNumber]" style="font-size: 0.8rem;">
+            {{ logErrors[item.doNumber] }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tidak Ditemukan -->
+    <div v-else class="empty-state">
+      <span class="icon">❌</span>
+      <p>Data pengiriman DO untuk kata kunci <strong>"{{ searchQueryCopy }}"</strong> tidak ditemukan.</p>
+      <p style="font-size: 0.85rem; color: var(--gray-500);">Pastikan Nomor DO atau NIM mahasiswa sudah sesuai.</p>
+    </div>
+  </div>
+
+  <!-- Belum Cari State -->
+  <div v-else class="empty-state">
+    <span class="icon">📦</span>
+    <p>Silakan masukkan Nomor DO atau NIM Mahasiswa untuk mulai melacak.</p>
+    <div style="font-size: 0.85rem; color: var(--gray-500); max-width: 400px; margin: 0 auto; line-height: 1.5;">
+      Sistem akan melacak pengiriman paket bahan ajar mahasiswa Universitas Terbuka secara real-time.
+    </div>
+  </div>
+</div>

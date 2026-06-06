@@ -1,0 +1,157 @@
+<div class="modal-overlay" v-if="isOpen" @click.self="close">
+  <div class="modal">
+    <!-- Header -->
+    <div class="flex-between mb-2" style="border-bottom: 2px solid var(--gray-100); padding-bottom: 12px;">
+      <h3 style="margin-bottom: 0;">{{ title }}</h3>
+      <button class="btn btn-outline btn-sm" @click="close" style="padding: 4px 8px;">✕</button>
+    </div>
+
+    <!-- Body: DETAIL MODE -->
+    <div v-if="mode === 'detail' && item" style="font-size: 0.95rem; line-height: 1.8;">
+      <table style="width: 100%;">
+        <tbody>
+          <tr>
+            <td style="font-weight: bold; width: 140px; padding: 8px 0;">Kode Buku:</td>
+            <td style="padding: 8px 0;"><code>{{ item.kode }}</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">Judul Modul:</td>
+            <td style="padding: 8px 0;">{{ item.judul }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">Kategori:</td>
+            <td style="padding: 8px 0;"><span class="badge badge-info">{{ item.kategori }}</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">UPBJJ Daerah:</td>
+            <td style="padding: 8px 0;">{{ item.upbjj }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">Lokasi Rak:</td>
+            <td style="padding: 8px 0;"><code>{{ item.lokasiRak }}</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">Harga Satuan:</td>
+            <td style="padding: 8px 0;">{{ item.harga | rupiah }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">Jumlah Stok:</td>
+            <td style="padding: 8px 0;">{{ item.qty | satuan }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0;">Safety Stock:</td>
+            <td style="padding: 8px 0;">{{ item.safety | satuan }}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; padding: 8px 0; vertical-align: top;">Catatan (HTML):</td>
+            <td style="padding: 8px 0; border: 1px solid var(--gray-200); background: var(--gray-50); border-radius: var(--radius-sm); padding: 8px 12px; margin-top: 4px;">
+              <!-- Directive v-html untuk render formatting html catatan -->
+              <div v-if="item.catatanHTML" v-html="item.catatanHTML"></div>
+              <div v-else style="color: var(--gray-400); font-style: italic;">Tidak ada catatan tambahan.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" @click="close">Tutup</button>
+      </div>
+    </div>
+
+    <!-- Body: FORM MODE (CREATE / UPDATE) -->
+    <div v-if="mode === 'form'" @keydown.enter="submitForm">
+      <form @submit.prevent="submitForm">
+        <div class="form-grid">
+          <!-- Kode -->
+          <div class="form-group">
+            <label for="modal-kode">Kode Modul <span class="text-danger">*</span></label>
+            <input type="text" id="modal-kode" class="form-control" 
+                   v-model="form.kode" :disabled="isEditing" 
+                   placeholder="EKMA4116" style="text-transform: uppercase;">
+            <div class="text-danger" v-if="errors.kode">{{ errors.kode }}</div>
+          </div>
+
+          <!-- Judul -->
+          <div class="form-group">
+            <label for="modal-judul">Judul Modul <span class="text-danger">*</span></label>
+            <input type="text" id="modal-judul" class="form-control" 
+                   v-model="form.judul" placeholder="Pengantar Manajemen">
+            <div class="text-danger" v-if="errors.judul">{{ errors.judul }}</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Kategori -->
+          <div class="form-group">
+            <label for="modal-kategori">Kategori <span class="text-danger">*</span></label>
+            <select id="modal-kategori" class="form-control" v-model="form.kategori">
+              <option value="">-- Pilih Kategori --</option>
+              <option v-for="kat in kategoriList" :value="kat" :key="kat">{{ kat }}</option>
+            </select>
+            <div class="text-danger" v-if="errors.kategori">{{ errors.kategori }}</div>
+          </div>
+
+          <!-- UPBJJ -->
+          <div class="form-group">
+            <label for="modal-upbjj">UPBJJ Daerah <span class="text-danger">*</span></label>
+            <select id="modal-upbjj" class="form-control" v-model="form.upbjj">
+              <option value="">-- Pilih UPBJJ --</option>
+              <option v-for="upbjj in upbjjList" :value="upbjj" :key="upbjj">{{ upbjj }}</option>
+            </select>
+            <div class="text-danger" v-if="errors.upbjj">{{ errors.upbjj }}</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Lokasi Rak -->
+          <div class="form-group">
+            <label for="modal-rak">Lokasi Rak <span class="text-danger">*</span></label>
+            <input type="text" id="modal-rak" class="form-control" 
+                   v-model="form.lokasiRak" placeholder="R1-A3">
+            <div class="text-danger" v-if="errors.lokasiRak">{{ errors.lokasiRak }}</div>
+          </div>
+
+          <!-- Harga -->
+          <div class="form-group">
+            <label for="modal-harga">Harga Satuan (Rp) <span class="text-danger">*</span></label>
+            <input type="number" id="modal-harga" class="form-control" 
+                   v-model.number="form.harga" placeholder="65000">
+            <div class="text-danger" v-if="errors.harga">{{ errors.harga }}</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Qty -->
+          <div class="form-group">
+            <label for="modal-qty">Jumlah Qty <span class="text-danger">*</span></label>
+            <input type="number" id="modal-qty" class="form-control" 
+                   v-model.number="form.qty" placeholder="28">
+            <div class="text-danger" v-if="errors.qty">{{ errors.qty }}</div>
+          </div>
+
+          <!-- Safety -->
+          <div class="form-group">
+            <label for="modal-safety">Safety Stock <span class="text-danger">*</span></label>
+            <input type="number" id="modal-safety" class="form-control" 
+                   v-model.number="form.safety" placeholder="20">
+            <div class="text-danger" v-if="errors.safety">{{ errors.safety }}</div>
+          </div>
+        </div>
+
+        <!-- Catatan HTML -->
+        <div class="form-group">
+          <label for="modal-catatan">Catatan Tambahan (HTML diperbolehkan)</label>
+          <textarea id="modal-catatan" class="form-control" v-model="form.catatanHTML" 
+                    placeholder="Contoh: <strong>Cover Baru</strong> atau <em>Edisi 2024</em>"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" @click="close">Batal</button>
+          <button type="submit" class="btn btn-primary">
+            {{ isEditing ? 'Simpan Perubahan' : 'Tambah Stok' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

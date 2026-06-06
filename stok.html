@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manajemen Stok Bahan Ajar - SITTA Universitas Terbuka">
+  <title>Stok Bahan Ajar - SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Komponen Navbar -->
+    <sitta-navbar active-page="stok"></sitta-navbar>
+
+    <div class="container">
+      <!-- Komponen Notifikasi -->
+      <sitta-notifikasi
+        :tampil="notif.show"
+        :tipe="notif.type"
+        :pesan="notif.message"
+        @tutup="notif.show = false">
+      </sitta-notifikasi>
+
+      <!-- Ringkasan Stok (menggunakan komponen summary-box) -->
+      <div class="summary-row">
+        <summary-box label="Total Judul" :value="ringkasanStok.total" icon="📚"></summary-box>
+        <summary-box label="Total Qty" :value="ringkasanStok.totalQty" icon="📦"></summary-box>
+        <summary-box label="Tersedia" :value="ringkasanStok.aman" color="green"></summary-box>
+        <summary-box label="Menipis" :value="ringkasanStok.menipis" color="yellow"></summary-box>
+        <summary-box label="Habis" :value="ringkasanStok.habis" color="red"></summary-box>
+      </div>
+
+      <!-- Filter & Pencarian -->
+      <div class="card">
+        <div class="card-title">
+          <span class="icon">🔍</span>
+          Filter &amp; Pencarian Stok
+        </div>
+        <div class="filter-bar">
+          <div class="form-group" style="flex: 2;">
+            <label>Cari Kode / Judul</label>
+            <!-- v-model: two-way data binding pada input pencarian -->
+            <input type="text"
+                   id="input-cari-stok"
+                   v-model="cariJudul"
+                   class="form-control"
+                   placeholder="Ketik kode atau judul..."
+                   @keyup.esc="cariJudul = ''">
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <!-- v-model pada select + v-for untuk options -->
+            <select v-model="filterKategori" class="form-control" id="filter-kategori">
+              <option value="">Semua Kategori</option>
+              <option v-for="k in kategoriList" :value="k" :key="k">{{ k }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>UPBJJ</label>
+            <select v-model="filterUpbjj" class="form-control" id="filter-upbjj">
+              <option value="">Semua UPBJJ</option>
+              <!-- v-for: iterasi array upbjjList (zero-based index) -->
+              <option v-for="(u, index) in upbjjList" :value="u" :key="index">{{ u }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status Stok</label>
+            <select v-model="filterStatus" class="form-control" id="filter-status">
+              <option value="">Semua Status</option>
+              <option value="aman">Tersedia (Aman)</option>
+              <option value="menipis">Menipis</option>
+              <option value="habis">Habis</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-between mt-1">
+          <button class="btn btn-outline btn-sm" @click="resetFilter" id="btn-reset-filter">🔄 Reset Filter</button>
+          <span style="color: var(--gray-500); font-size: 0.85rem;">
+            Ditemukan: <strong>{{ stokFiltered.length }}</strong> dari {{ daftarStok.length }} item
+          </span>
+        </div>
+      </div>
+
+      <!-- Tombol Tambah -->
+      <div class="mb-2">
+        <button class="btn btn-primary" @click="openAddForm" id="btn-tambah-stok">➕ Tambah Bahan Ajar</button>
+      </div>
+
+      <!-- Komponen Tabel Stok -->
+      <stok-table
+        :items="stokFiltered"
+        :sort-key="sortKey"
+        :sort-asc="sortAsc"
+        @sort="sortBy"
+        @detail="lihatDetail"
+        @edit="openEditForm"
+        @hapus="hapusStok">
+      </stok-table>
+
+      <!-- Komponen Form Tambah/Edit Stok -->
+      <stok-form
+        :show="showForm"
+        :is-editing="isEditing"
+        :form-data="form"
+        :kategori-list="kategoriList"
+        :upbjj-list="upbjjList"
+        @simpan="simpanStok"
+        @batal="showForm = false">
+      </stok-form>
+
+      <!-- Komponen Detail Stok -->
+      <stok-detail
+        :show="showDetail"
+        :item="detailItem"
+        @tutup="showDetail = false">
+      </stok-detail>
+    </div>
+  </div>
+
+  <!-- Vue.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+  <!-- Data & Filters -->
+  <script src="js/data.js"></script>
+  <script src="js/filters.js"></script>
+  <!-- Komponen -->
+  <script src="js/components/navbar.js"></script>
+  <script src="js/components/notifikasi.js"></script>
+  <script src="js/components/summary-box.js"></script>
+  <script src="js/components/stok-table.js"></script>
+  <script src="js/components/stok-form.js"></script>
+  <script src="js/components/stok-detail.js"></script>
+  <!-- App Instance -->
+  <script src="js/app-stok.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<div class="card">
+  <div class="card-title flex-between">
+    <div>
+      <span class="icon">📦</span>
+      Manajemen Stok Bahan Ajar
+    </div>
+    <button class="btn btn-primary btn-sm" @click="$emit('add-stok')">
+      ➕ Tambah Stok Baru
+    </button>
+  </div>
+
+  <!-- Filter & Sort Bar -->
+  <div class="filter-bar mb-3">
+    <!-- Cari Judul/Kode -->
+    <div class="form-group">
+      <label for="cariJudul">Cari Judul / Kode</label>
+      <input type="text" id="cariJudul" class="form-control" placeholder="Ketik kode atau judul..." v-model="cariJudul">
+    </div>
+
+    <!-- Filter UT-Daerah (Pilihan Utama) -->
+    <div class="form-group">
+      <label for="filterUpbjj">UT-Daerah</label>
+      <select id="filterUpbjj" class="form-control" v-model="filterUpbjj">
+        <option value="">Semua Daerah</option>
+        <option v-for="upbjj in upbjjList" :value="upbjj" :key="upbjj">{{ upbjj }}</option>
+      </select>
+    </div>
+
+    <!-- Dependent Filter Kategori (Hanya Muncul Jika UT-Daerah Dipilih) -->
+    <div class="form-group" v-if="filterUpbjj">
+      <label for="filterKategori">Kategori Mata Kuliah</label>
+      <select id="filterKategori" class="form-control" v-model="filterKategori">
+        <option value="">Semua Kategori</option>
+        <option v-for="kat in kategoriList" :value="kat" :key="kat">{{ kat }}</option>
+      </select>
+    </div>
+
+    <!-- Filter Status Kritis -->
+    <div class="form-group" style="min-width: 140px; display: flex; align-items: center; padding-bottom: 8px;">
+      <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 0;">
+        <input type="checkbox" v-model="filterKritis" style="width: 18px; height: 18px; cursor: pointer;">
+        <span>Stok Kritis/Re-order</span>
+      </label>
+    </div>
+
+    <!-- Tombol Reset -->
+    <div class="form-group" style="min-width: 100px;">
+      <button class="btn btn-outline" style="width: 100%;" @click="resetFilters">
+        🔄 Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Table View -->
+  <div class="table-wrapper">
+    <table v-if="stokFiltered.length > 0">
+      <thead>
+        <tr>
+          <th class="sortable" @click="emitSort('kode')">Kode {{ sortIcon('kode') }}</th>
+          <th class="sortable" @click="emitSort('judul')">Judul {{ sortIcon('judul') }}</th>
+          <th class="sortable" @click="emitSort('kategori')">Kategori {{ sortIcon('kategori') }}</th>
+          <th class="sortable" @click="emitSort('upbjj')">UPBJJ {{ sortIcon('upbjj') }}</th>
+          <th>Lokasi Rak</th>
+          <th class="sortable" @click="emitSort('harga')">Harga {{ sortIcon('harga') }}</th>
+          <th class="sortable" @click="emitSort('qty')">Qty {{ sortIcon('qty') }}</th>
+          <th>Safety</th>
+          <th>Status (Hover Catatan)</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(item, index) in stokFiltered" :key="item.kode">
+          <td><strong>{{ item.kode }}</strong></td>
+          <td>{{ item.judul }}</td>
+          <td><span class="badge badge-info">{{ item.kategori }}</span></td>
+          <td>{{ item.upbjj }}</td>
+          <td><code>{{ item.lokasiRak }}</code></td>
+          <td>{{ item.harga | rupiah }}</td>
+          <td>{{ item.qty | satuan }}</td>
+          <td>{{ item.safety | satuan }}</td>
+          <td>
+            <!-- Memanggil Komponen status-badge -->
+            <status-badge :qty="item.qty" :safety="item.safety" :catatan="item.catatanHTML"></status-badge>
+          </td>
+          <td>
+            <div class="flex gap-1">
+              <button class="btn btn-outline btn-sm" @click="$emit('detail', item)">🔍 Detail</button>
+              <button class="btn btn-warning btn-sm" @click="$emit('edit', item)">✏️ Edit</button>
+              <button class="btn btn-danger btn-sm" @click="$emit('delete', item)">🗑️ Hapus</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div v-else class="empty-state">
+      <span class="icon">🔍</span>
+      <p>Tidak ada data stok yang cocok dengan kriteria filter.</p>
+    </div>
+  </div>
+</div>
