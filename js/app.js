@@ -1,45 +1,11 @@
 // ============================================
 // Vue Root App: SITTA UT
-// Inisialisasi root instance, state, filter global, dan watcher
+// Inisialisasi root instance, state, dan watcher
+// Note: Global filters (rupiah, satuan, tanggal, uppercase, capitalize, truncate)
+//       sudah didefinisikan di js/filters.js
 // ============================================
 
-// --- 1. Global Filters ---
-// Filter: Mengubah angka menjadi format mata uang Rupiah
-Vue.filter('rupiah', function (value) {
-  if (value === undefined || value === null) return 'Rp 0';
-  return 'Rp ' + Number(value).toLocaleString('id-ID');
-});
-
-// Filter: Menambahkan kata "buah" pada kuantitas
-Vue.filter('satuan', function (value) {
-  if (value === undefined || value === null) return '0 buah';
-  return value + ' buah';
-});
-
-// Filter: Memformat string tanggal (YYYY-MM-DD atau bebas) ke format teks Indonesia
-Vue.filter('tanggal', function (value) {
-  if (!value) return '-';
-  // Jika formatnya YYYY-MM-DD
-  var parts = value.split('-');
-  if (parts.length === 3) {
-    var year = parts[0];
-    var monthIndex = parseInt(parts[1], 10) - 1;
-    var day = parseInt(parts[2], 10);
-    
-    var months = [
-      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
-    
-    if (monthIndex >= 0 && monthIndex < 12) {
-      return day + ' ' + months[monthIndex] + ' ' + year;
-    }
-  }
-  return value; // Kembalikan nilai asli jika sudah berformat teks
-});
-
-
-// --- 2. Root Vue Instance ---
+// --- Root Vue Instance ---
 var app = new Vue({
   el: '#app',
 

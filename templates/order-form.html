@@ -1,121 +1,125 @@
-<div class="page-grid">
-  <!-- Formulir Pemesanan -->
-  <div class="main-content">
-    <div class="checkout-form">
-      <h3>
-        <span class="icon">📝</span>
-        Formulir Pemesanan Bahan Ajar Baru
-      </h3>
+<!-- Template: order-form — Formulir pemesanan bahan ajar baru -->
+<template id="tpl-order">
+  <div class="page-grid">
+    <div class="main-content">
+      <div class="checkout-form">
+        <h3>
+          <span class="icon">🛒</span>
+          Formulir Pemesanan Bahan Ajar Baru
+        </h3>
 
-      <form @submit.prevent="submitOrder" @keydown.enter.prevent="handleEnterKey">
-        <div class="form-grid">
-          <!-- Nomor DO (Otomatis) -->
-          <div class="form-group">
-            <label>Nomor DO (Otomatis)</label>
-            <input type="text" class="form-control" :value="nomorDO" disabled style="font-weight: bold; color: var(--primary-700);">
-            <div class="form-hint">Dibuat otomatis oleh sistem</div>
+        <form @submit.prevent="submitOrder" @keydown.enter.prevent="handleEnterKey">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nomor DO (Otomatis)</label>
+              <input type="text" class="form-control" :value="nomorDO" disabled style="font-weight: bold; color: var(--primary-700);">
+              <div class="form-hint">Dibuat otomatis oleh sistem</div>
+            </div>
+
+            <div class="form-group">
+              <label for="nim">NIM Mahasiswa <span class="text-danger">*</span></label>
+              <input type="text" id="nim" class="form-control" placeholder="Masukkan 9 digit NIM..." v-model="form.nim">
+              <div class="text-danger" v-if="errors.nim">{{ errors.nim }}</div>
+            </div>
           </div>
 
-          <!-- NIM -->
-          <div class="form-group">
-            <label for="nim">NIM Mahasiswa <span class="text-danger">*</span></label>
-            <input type="text" id="nim" class="form-control" placeholder="Masukkan 9 digit NIM..." v-model="form.nim">
-            <div class="text-danger" v-if="errors.nim">{{ errors.nim }}</div>
-          </div>
-        </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap <span class="text-danger">*</span></label>
+              <input type="text" id="nama" class="form-control" placeholder="Nama lengkap mahasiswa..." v-model="form.nama">
+              <div class="text-danger" v-if="errors.nama">{{ errors.nama }}</div>
+            </div>
 
-        <div class="form-grid">
-          <!-- Nama -->
-          <div class="form-group">
-            <label for="nama">Nama Lengkap <span class="text-danger">*</span></label>
-            <input type="text" id="nama" class="form-control" placeholder="Nama lengkap mahasiswa..." v-model="form.nama">
-            <div class="text-danger" v-if="errors.nama">{{ errors.nama }}</div>
+            <div class="form-group">
+              <label for="ekspedisi">Pilih Layanan Pengiriman <span class="text-danger">*</span></label>
+              <select id="ekspedisi" class="form-control" v-model="form.ekspedisi">
+                <option value="">-- Pilih Ekspedisi --</option>
+                <option v-for="exp in ekspedisi" :value="exp.nama" :key="exp.kode">
+                  {{ exp.nama }}
+                </option>
+              </select>
+              <div class="text-danger" v-if="errors.ekspedisi">{{ errors.ekspedisi }}</div>
+            </div>
           </div>
 
-          <!-- Ekspedisi -->
           <div class="form-group">
-            <label for="ekspedisi">Pilih Layanan Pengiriman <span class="text-danger">*</span></label>
-            <select id="ekspedisi" class="form-control" v-model="form.ekspedisi">
-              <option value="">-- Pilih Ekspedisi --</option>
-              <option v-for="exp in ekspedisi" :value="exp.nama" :key="exp.kode">
-                {{ exp.nama }}
+            <label for="paket">Pilih Paket Bahan Ajar <span class="text-danger">*</span></label>
+            <select id="paket" class="form-control" v-model="form.paketKode">
+              <option value="">-- Pilih Paket --</option>
+              <option v-for="p in paket" :value="p.kode" :key="p.kode">
+                {{ p.kode }} — {{ p.nama }}
               </option>
             </select>
-            <div class="text-danger" v-if="errors.ekspedisi">{{ errors.ekspedisi }}</div>
+            <div class="text-danger" v-if="errors.paketKode">{{ errors.paketKode }}</div>
           </div>
-        </div>
 
-        <!-- Pilihan Paket -->
-        <div class="form-group">
-          <label for="paket">Pilih Paket Bahan Ajar <span class="text-danger">*</span></label>
-          <select id="paket" class="form-control" v-model="form.paketKode">
-            <option value="">-- Pilih Paket --</option>
-            <option v-for="p in paket" :value="p.kode" :key="p.kode">
-              {{ p.kode }} — {{ p.nama }}
-            </option>
-          </select>
-          <div class="text-danger" v-if="errors.paketKode">{{ errors.paketKode }}</div>
-        </div>
-
-        <!-- Detail Paket (Muncul jika paket terpilih) -->
-        <div class="card mt-2 mb-2" v-if="selectedPaket" style="background: var(--primary-50); border: 1px solid var(--primary-200);">
-          <div class="card-title" style="font-size: 0.95rem; color: var(--primary-900);">
-            ℹ️ Detail Isi {{ selectedPaket.nama }}
+          <!-- Detail Isi Paket -->
+          <div class="card mt-2 mb-2" v-if="selectedPaket" style="background: var(--primary-50); border: 1px solid var(--primary-200);">
+            <div class="card-title" style="font-size: 0.95rem; color: var(--primary-900);">
+              ℹ️ Detail Isi {{ selectedPaket.nama }}
+            </div>
+            <p style="margin-bottom: 6px; font-size: 0.9rem;">
+              Daftar Modul Mata Kuliah:
+            </p>
+            <ul style="padding-left: 20px; font-size: 0.88rem; color: var(--gray-700);">
+              <li v-for="modul in selectedPaket.isi" :key="modul">
+                Kode Modul: <strong>{{ modul }}</strong>
+              </li>
+            </ul>
+            <p class="mt-2" style="font-size: 0.95rem; font-weight: 700;">
+              Harga Paket: <span style="color: var(--primary-700);">{{ selectedPaket.harga | rupiah }}</span>
+            </p>
           </div>
-          <p style="margin-bottom: 6px; font-size: 0.9rem;">
-            Daftar Modul Mata Kuliah:
-          </p>
-          <ul style="padding-left: 20px; font-size: 0.88rem; color: var(--gray-700);">
-            <li v-for="modul in selectedPaket.isi" :key="modul">
-              Kode Modul: <strong>{{ modul }}</strong>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tanggalKirim">Tanggal Pengiriman <span class="text-danger">*</span></label>
+              <input type="text" id="tanggalKirim" class="form-control" v-model="form.tanggalKirim" placeholder="Contoh: 25 Agustus 2025">
+              <div class="form-hint">Mendukung tanggal input manual</div>
+              <div class="text-danger" v-if="errors.tanggalKirim">{{ errors.tanggalKirim }}</div>
+            </div>
+
+            <div class="form-group">
+              <label>Total Pembayaran</label>
+              <input type="text" class="form-control" :value="formattedTotal" disabled style="font-weight: bold; color: var(--success-700); background: var(--success-50);">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success mt-2" style="width: 100%; justify-content: center; font-size: 1rem;">
+            🛒 Konfirmasi Pemesanan & Buat DO
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="sidebar" style="width: 100%;">
+      <div class="card" style="border-left: 5px solid var(--accent-500);">
+        <div class="card-title">
+          <span class="icon">💡</span>
+          Informasi Paket
+        </div>
+        <p style="font-size: 0.88rem; color: var(--gray-600); line-height: 1.6;">
+          Sistem SITTA UT menyediakan pemesanan bahan ajar dalam bentuk Paket Belajar Terstruktur. Pilih paket yang sesuai di menu pilihan untuk melihat daftar buku materi pokok yang akan dikirimkan kepada mahasiswa.
+        </p>
+        <div class="mt-2" style="font-size: 0.85rem; border-top: 1px solid var(--gray-100); padding-top: 12px;">
+          <span class="font-bold">Paket Tersedia:</span>
+          <ul style="padding-left: 16px; margin-top: 6px;">
+            <li v-for="p in paket" :key="p.kode">
+              {{ p.nama }} ({{ p.harga | rupiah }})
             </li>
           </ul>
-          <p class="mt-2" style="font-size: 0.95rem; font-weight: 700;">
-            Harga Paket: <span style="color: var(--primary-700);">{{ selectedPaket.harga | rupiah }}</span>
-          </p>
         </div>
 
-        <div class="form-grid">
-          <!-- Tanggal Kirim -->
-          <div class="form-group">
-            <label for="tanggalKirim">Tanggal Pengiriman <span class="text-danger">*</span></label>
-            <input type="text" id="tanggalKirim" class="form-control" v-model="form.tanggalKirim" placeholder="Contoh: 25 Agustus 2025">
-            <div class="form-hint">Boleh diisi manual atau gunakan tanggal hari ini</div>
-            <div class="text-danger" v-if="errors.tanggalKirim">{{ errors.tanggalKirim }}</div>
-          </div>
-
-          <!-- Total Harga -->
-          <div class="form-group">
-            <label>Total Pembayaran</label>
-            <input type="text" class="form-control" :value="formattedTotal" disabled style="font-weight: bold; color: var(--success-700); background: var(--success-50);">
+        <!-- v-for Object Iteration (Name-Based Index) — Menampilkan properti paket terpilih -->
+        <div class="mt-2" v-if="selectedPaketInfo" style="border-top: 1px solid var(--gray-100); padding-top: 12px;">
+          <span class="font-bold" style="font-size: 0.85rem;">📋 Detail Paket Terpilih:</span>
+          <div v-for="(value, key, index) in selectedPaketInfo" :key="key"
+               style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.85rem; border-bottom: 1px dotted var(--gray-200);">
+            <span style="color: var(--gray-500);">{{ index }}. {{ key }}</span>
+            <span style="font-weight: 600; color: var(--gray-800);">{{ value }}</span>
           </div>
         </div>
-
-        <button type="submit" class="btn btn-success mt-2" style="width: 100%; justify-content: center; font-size: 1rem;">
-          🛒 Konfirmasi Pemesanan & Buat DO
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Sidebar Info Rangkuman -->
-  <div class="sidebar" style="width: 100%;">
-    <div class="card" style="border-left: 5px solid var(--accent-500);">
-      <div class="card-title">
-        <span class="icon">💡</span>
-        Informasi Paket
-      </div>
-      <p style="font-size: 0.88rem; color: var(--gray-600); line-height: 1.6;">
-        Sistem SITTA UT menyediakan pemesanan bahan ajar dalam bentuk Paket Belajar Terstruktur. Pilih paket yang sesuai di menu pilihan untuk melihat daftar buku materi pokok yang akan dikirimkan kepada mahasiswa.
-      </p>
-      <div class="mt-2" style="font-size: 0.85rem; border-top: 1px solid var(--gray-100); padding-top: 12px;">
-        <span class="font-bold">Paket Tersedia:</span>
-        <ul style="padding-left: 16px; margin-top: 6px;">
-          <li v-for="p in paket" :key="p.kode">
-            {{ p.nama }} ({{ p.harga | rupiah }})
-          </li>
-        </ul>
       </div>
     </div>
   </div>
-</div>
+</template>

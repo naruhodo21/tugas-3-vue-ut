@@ -600,7 +600,7 @@ textarea.form-control {
 
 .text-danger {
   color: var(--danger-600);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   margin-top: 4px;
 }
 
@@ -948,6 +948,292 @@ tbody tr:last-child td {
   margin-bottom: 8px;
 }
 
+/* === Keranjang (Cart) === */
+.cart-section {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--primary-200);
+  overflow: hidden;
+}
+
+.cart-header {
+  background: linear-gradient(135deg, var(--primary-50), var(--info-50));
+  padding: 16px 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--primary-200);
+}
+
+.cart-body {
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background var(--transition-fast);
+}
+
+.cart-item:hover {
+  background: var(--gray-50);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item .item-info {
+  flex: 1;
+}
+
+.cart-item .item-info .item-title {
+  font-weight: 600;
+  color: var(--gray-800);
+  font-size: 0.9rem;
+}
+
+.cart-item .item-info .item-code {
+  font-size: 0.78rem;
+  color: var(--gray-400);
+}
+
+.cart-item .item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px;
+}
+
+.cart-item .item-qty button {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--gray-300);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  transition: all var(--transition-fast);
+}
+
+.cart-item .item-qty button:hover {
+  border-color: var(--primary-500);
+  color: var(--primary-600);
+  background: var(--primary-50);
+}
+
+.cart-item .item-qty .qty-value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.cart-item .item-price {
+  font-weight: 700;
+  color: var(--primary-700);
+  font-size: 0.92rem;
+  min-width: 100px;
+  text-align: right;
+}
+
+.cart-item .item-remove {
+  margin-left: 12px;
+}
+
+.cart-footer {
+  background: var(--gray-50);
+  padding: 20px 24px;
+  border-top: 2px solid var(--gray-200);
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.92rem;
+}
+
+.cart-total-row.grand-total {
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 2px solid var(--gray-300);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-800);
+}
+
+/* === Checkout Section === */
+.checkout-form {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  padding: 24px;
+}
+
+.checkout-form h3 {
+  font-size: 1.15rem;
+  color: var(--gray-900);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === Keranjang (Cart) === */
+.cart-section {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--primary-200);
+  overflow: hidden;
+}
+
+.cart-header {
+  background: linear-gradient(135deg, var(--primary-50), var(--info-50));
+  padding: 16px 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--primary-200);
+}
+
+.cart-body {
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background var(--transition-fast);
+}
+
+.cart-item:hover {
+  background: var(--gray-50);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item .item-info {
+  flex: 1;
+}
+
+.cart-item .item-info .item-title {
+  font-weight: 600;
+  color: var(--gray-800);
+  font-size: 0.9rem;
+}
+
+.cart-item .item-info .item-code {
+  font-size: 0.78rem;
+  color: var(--gray-400);
+}
+
+.cart-item .item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px;
+}
+
+.cart-item .item-qty button {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--gray-300);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  transition: all var(--transition-fast);
+}
+
+.cart-item .item-qty button:hover {
+  border-color: var(--primary-500);
+  color: var(--primary-600);
+  background: var(--primary-50);
+}
+
+.cart-item .item-qty .qty-value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.cart-item .item-price {
+  font-weight: 700;
+  color: var(--primary-700);
+  font-size: 0.92rem;
+  min-width: 100px;
+  text-align: right;
+}
+
+.cart-item .item-remove {
+  margin-left: 12px;
+}
+
+.cart-footer {
+  background: var(--gray-50);
+  padding: 20px 24px;
+  border-top: 2px solid var(--gray-200);
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.92rem;
+}
+
+.cart-total-row.grand-total {
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 2px solid var(--gray-300);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-800);
+}
+
+/* === Checkout Section === */
+.checkout-form {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  padding: 24px;
+}
+
+.checkout-form h3 {
+  font-size: 1.15rem;
+  color: var(--gray-900);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* === Page Layout Two Column === */
 .page-grid {
   display: grid;
@@ -1018,7 +1304,7 @@ tbody tr:last-child td {
   padding: 8px 12px;
   position: absolute;
   z-index: 10;
-  bottom: 125%; /* Position above the status badge */
+  bottom: 125%;
   left: 50%;
   margin-left: -100px;
   opacity: 0;

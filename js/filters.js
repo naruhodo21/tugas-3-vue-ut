@@ -55,3 +55,11 @@ Vue.filter('truncate', function (value, length) {
   if (value.length <= length) return value;
   return value.substring(0, length) + '...';
 });
+
+// === Filter 6: satuan ===
+// Menambahkan kata "buah" pada kuantitas
+// Contoh: {{ 28 | satuan }} => "28 buah"
+Vue.filter('satuan', function (value) {
+  if (value === undefined || value === null) return '0 buah';
+  return value + ' buah';
+});

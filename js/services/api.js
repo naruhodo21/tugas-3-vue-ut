@@ -3,17 +3,21 @@
 // Menangani akses data untuk aplikasi SITTA UT.
 // Membaca data secara dinamis dari data/dataBahanAjar.json.
 // Jika dibuka tanpa server lokal (CORS error pada file://),
-// system akan menggunakan fallback local data agar aplikasi tetap jalan.
+// system akan menggunakan fallbackData agar aplikasi tetap jalan.
 // ============================================
 
 (function (window) {
+  // Fallback data — digunakan saat fetch JSON gagal (misal: dibuka via file://)
   var fallbackData = {
     "upbjjList": [
       "Jakarta",
       "Surabaya",
       "Makassar",
       "Padang",
-      "Denpasar"
+      "Denpasar",
+      "Bandung",
+      "Semarang",
+      "Medan"
     ],
     "kategoriList": [
       "MK Wajib",
@@ -22,33 +26,27 @@
       "Problem-Based"
     ],
     "pengirimanList": [
-      {
-        "kode": "REG",
-        "nama": "Reguler (3-5 hari)"
-      },
-      {
-        "kode": "EXP",
-        "nama": "Ekspres (1-2 hari)"
-      }
+      { "kode": "REG", "nama": "Reguler (3-5 hari)" },
+      { "kode": "EXP", "nama": "Ekspres (1-2 hari)" }
     ],
     "paket": [
       {
         "kode": "PAKET-UT-001",
         "nama": "PAKET IPS Dasar",
-        "isi": [
-          "EKMA4116",
-          "EKMA4115"
-        ],
+        "isi": ["EKMA4116", "EKMA4115"],
         "harga": 120000
       },
       {
         "kode": "PAKET-UT-002",
         "nama": "PAKET IPA Dasar",
-        "isi": [
-          "BIOL4201",
-          "FISIP4001"
-        ],
+        "isi": ["BIOL4201", "FISIP4001"],
         "harga": 140000
+      },
+      {
+        "kode": "PAKET-UT-003",
+        "nama": "PAKET Teknik Informatika",
+        "isi": ["MSIM4101", "MSIM4205"],
+        "harga": 160000
       }
     ],
     "stok": [
@@ -95,6 +93,50 @@
         "qty": 2,
         "safety": 8,
         "catatanHTML": "Stok <i>menipis</i>, prioritaskan reorder"
+      },
+      {
+        "kode": "MSIM4101",
+        "judul": "Pengantar Sistem Informasi",
+        "kategori": "MK Wajib",
+        "upbjj": "Bandung",
+        "lokasiRak": "R4-D1",
+        "harga": 72000,
+        "qty": 35,
+        "safety": 15,
+        "catatanHTML": "Edisi terbaru <strong>2025</strong>"
+      },
+      {
+        "kode": "MSIM4205",
+        "judul": "Basis Data",
+        "kategori": "MK Wajib",
+        "upbjj": "Semarang",
+        "lokasiRak": "R4-D3",
+        "harga": 68000,
+        "qty": 0,
+        "safety": 10,
+        "catatanHTML": "<span style='color:red'>Stok habis, menunggu cetak ulang</span>"
+      },
+      {
+        "kode": "LING1101",
+        "judul": "Pengantar Ilmu Lingkungan (Praktikum)",
+        "kategori": "Praktikum",
+        "upbjj": "Denpasar",
+        "lokasiRak": "R5-E2",
+        "harga": 90000,
+        "qty": 18,
+        "safety": 12,
+        "catatanHTML": "Termasuk <em>kit lapangan</em>"
+      },
+      {
+        "kode": "MKDU4110",
+        "judul": "Bahasa Indonesia",
+        "kategori": "MK Wajib",
+        "upbjj": "Medan",
+        "lokasiRak": "R1-A1",
+        "harga": 50000,
+        "qty": 45,
+        "safety": 20,
+        "catatanHTML": "Edisi revisi <em>2024</em>, distribusi nasional"
       }
     ],
     "tracking": [
@@ -108,10 +150,7 @@
           "paket": "PAKET-UT-001",
           "total": 120000,
           "perjalanan": [
-            {
-              "waktu": "2025-08-25 10:12:20",
-              "keterangan": "Penerimaan di Loket: TANGSEL"
-            }
+            { "waktu": "2025-08-25 10:12:20", "keterangan": "Penerimaan di Loket: TANGSEL" }
           ]
         }
       }
