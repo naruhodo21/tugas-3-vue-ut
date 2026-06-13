@@ -10,9 +10,9 @@ Aplikasi web berbasis Vue.js untuk pemesanan dan distribusi bahan ajar Universit
 
 ## Demo / Rekaman
 
-<video src="Recording.mp4" controls width="100%">
-  Browser Anda tidak mendukung tag video. Unduh file <a href="Recording.mp4">Recording.mp4</a>.
-</video>
+[![Tonton demo aplikasi SITTA](assets/img/demo-thumbnail.jpg)](https://github.com/naruhodo21/tugas-3-vue-ut/blob/main/Recording.mp4)
+
+▶️ **[Klik thumbnail di atas untuk menonton demo lengkap](https://github.com/naruhodo21/tugas-3-vue-ut/blob/main/Recording.mp4)** (~12 menit)
 
 ## Struktur Proyek
 
